@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sattva Productions · Film and photography, Međimurje</title>
+<meta name="description" content="Branded storytelling for wineries, hotels and makers. A film studio in Međimurje, Croatia, led by director Bodhi Bowman.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#141210;--paper:#F4F1EC;--muted:#8f877c;--line:#2a2622}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--paper);font-family:Inter,system-ui,sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wordmark{display:flex;flex-direction:column;align-items:center;gap:.5em;text-decoration:none}
+.wordmark .s{font-family:'Bodoni Moda',serif;font-weight:400;letter-spacing:.14em;padding-left:.14em;line-height:1}
+.wordmark .p{font-size:.18em;font-weight:500;letter-spacing:.62em;padding-left:.62em}
+header.nav{position:fixed;inset:0 0 auto 0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:20px clamp(20px,4vw,48px);mix-blend-mode:difference}
+header.nav .wordmark{font-size:22px;align-items:flex-start}
+header.nav nav{display:flex;gap:28px;font-size:12px;letter-spacing:.18em;text-transform:uppercase}
+header.nav nav a{text-decoration:none}
+.hero{position:relative;height:100svh;min-height:520px;overflow:hidden}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(20,18,16,.15),rgba(20,18,16,.05) 40%,rgba(20,18,16,.75))}
+.hero .copy{position:absolute;left:0;right:0;bottom:clamp(40px,8vh,90px);z-index:2;display:flex;flex-direction:column;align-items:center;gap:28px;text-align:center;padding:0 24px}
+.hero .wordmark{font-size:clamp(56px,10vw,120px)}
+.hero .line{margin:0;font-family:'Bodoni Moda',serif;font-style:italic;font-size:clamp(18px,2.2vw,24px);max-width:640px}
+.sound{position:absolute;right:clamp(16px,3vw,40px);bottom:clamp(16px,3vw,40px);z-index:3;border:1px solid rgba(244,241,236,.6);background:rgba(20,18,16,.35);color:var(--paper);font:500 11px/1 Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase;padding:12px 16px;border-radius:999px;cursor:pointer;backdrop-filter:blur(6px)}
+.sound:hover{background:rgba(244,241,236,.15)}
+section{padding:clamp(72px,12vw,140px) clamp(20px,6vw,96px)}
+.label{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted);margin:0 0 28px}
+h2{font-family:'Bodoni Moda',serif;font-weight:400;font-size:clamp(32px,5vw,56px);line-height:1.1;margin:0 0 20px}
+.intro{max-width:880px;margin:0 auto;text-align:center}
+.intro p{font-family:'Bodoni Moda',serif;font-size:clamp(22px,3vw,32px);line-height:1.4;margin:0}
+.work{border-top:1px solid var(--line)}
+.project{display:grid;grid-template-columns:1fr;gap:32px;max-width:1240px;margin:0 auto}
+.player{position:relative;aspect-ratio:16/9;background:#000}
+.player video{width:100%;height:100%;display:block;object-fit:cover}
+.meta{display:grid;grid-template-columns:1fr;gap:24px}
+.meta p{margin:0;color:#d9d3ca;max-width:620px}
+.credits{font-size:13px;color:var(--muted);line-height:1.8}
+.stills{display:grid;grid-template-columns:1fr;gap:16px;max-width:1240px;margin:32px auto 0}
+.stills img{width:100%;height:100%;object-fit:cover;display:block}
+@media(min-width:860px){
+  .meta{grid-template-columns:1.2fr 1fr;align-items:start}
+  .stills{grid-template-columns:1fr 1.5fr}
+  .stills .sq{aspect-ratio:1/1}
+}
+.production{background:var(--paper);color:var(--ink)}
+.production .label{color:#6b6359}
+.production .inner{max-width:1240px;margin:0 auto;display:grid;gap:32px}
+.production p{max-width:620px;margin:0;color:#3a352f}
+.frames{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:860px){.frames{grid-template-columns:repeat(3,1fr)}}
+.frames img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.production .brief{max-width:760px;border-top:1px solid #cfc8bd;padding-top:28px}
+.production .brief .label{margin-bottom:14px}
+.production .brief p{margin:0 0 14px}
+.credits-light{font-size:13px;color:#6b6359!important}
+.about .inner{max-width:880px;margin:0 auto}
+.about p{color:#d9d3ca;margin:0 0 18px}
+.about .quote{font-family:'Bodoni Moda',serif;font-style:italic;font-size:clamp(22px,2.6vw,28px);color:var(--paper);line-height:1.4;margin:36px 0 0}
+.contact{border-top:1px solid var(--line);text-align:center}
+.contact a.mail{font-family:'Bodoni Moda',serif;font-size:clamp(26px,4vw,44px);text-decoration:none;border-bottom:1px solid var(--line)}
+.contact a.mail:hover{border-color:var(--paper)}
+.contact .details{margin-top:28px;font-size:14px;color:var(--muted);line-height:2}
+footer{padding:40px 24px;text-align:center;font-size:12px;color:var(--muted);letter-spacing:.08em}
+@media(max-width:600px){header.nav nav{gap:16px;font-size:11px}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <a class="wordmark" href="#top" aria-label="Sattva Productions"><span class="s">SATTVA</span></a>
+  <nav><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+</header>
+
+<div class="hero" id="top">
+  <video id="heroVideo" autoplay muted loop playsinline preload="auto" poster="media/kristos-poster.jpg">
+    <source src="media/kristos-vruci-bozic-720.mp4" type="video/mp4" media="(max-width: 800px)">
+    <source src="media/kristos-vruci-bozic-1080.mp4" type="video/mp4">
+  </video>
+  <div class="copy">
+    <div class="wordmark"><span class="s">SATTVA</span><span class="p">PRODUCTIONS</span></div>
+    <p class="line">Branded storytelling for wineries, hotels and makers.</p>
+  </div>
+  <button class="sound" id="soundBtn" type="button" aria-pressed="false">Sound on</button>
+</div>
+
+<section class="intro">
+  <p>We find the story behind a place, a family or a product, and tell it on film so the right people feel it before they ever arrive.</p>
+</section>
+
+<section class="work" id="work">
+  <p class="label">Selected work</p>
+  <div class="project">
+    <div class="player">
+      <video controls playsinline preload="metadata" poster="media/kristos-poster.jpg">
+        <source src="media/kristos-vruci-bozic-1080.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="meta">
+      <div>
+        <h2>Kristoš · Vrući Božić</h2>
+        <p>Kristoš is a small family farm in Nedelišće that grows its own chillies, from jalapeño to Carolina Reaper, and turns them into sauces, pickles and handmade gift sets. For their Christmas season we made a 15-second spot and three photography directions: clean white for the web and print, bold colour for social, and a dark, smoky holiday look built with hard light and practical fog.</p>
+      </div>
+      <div class="credits">
+        Client: OPG Preložnjak Christian (Kristoš)<br>
+        Spot, product photography<br>
+        Direction, cinematography, edit and colour: Bodhi Bowman<br>
+        December 2026
+      </div>
+    </div>
+  </div>
+  <div class="stills">
+    <img class="sq" src="media/kristos-smoke-carrier.jpg" alt="Kristoš Carolina Reaper sauces in a wooden carrier with fog" loading="lazy">
+    <img src="media/kristos-range.jpg" alt="The Kristoš range of sauces, pickles and gift boxes in fog" loading="lazy">
+  </div>
+</section>
+
+<section class="production">
+  <div class="inner">
+    <div>
+      <p class="label">In production</p>
+      <h2>The Vineyard</h2>
+      <p>A feature documentary following a winemaker and his vineyard in Sveti Urban, Međimurje, across a full year of work, weather and wine.</p>
+    </div>
+    <div class="frames">
+      <img src="media/vineyard-grapes.jpg" alt="Late-harvest grapes on the vine in autumn light" loading="lazy">
+      <img src="media/vineyard-press.jpg" alt="The screw of an old wine press with crushed grapes" loading="lazy">
+      <img src="media/vineyard-drip.jpg" alt="Juice dripping from the press" loading="lazy">
+      <img src="media/vineyard-hands.jpg" alt="Hands slicing red pepper on a wooden board" loading="lazy">
+      <img src="media/vineyard-pour.jpg" alt="White wine poured into a glass" loading="lazy">
+      <img src="media/vineyard-cellar.jpg" alt="The winemaker opening a steel tank in his cellar" loading="lazy">
+    </div>
+    <div class="brief">
+      <p class="label">The story</p>
+      <p>A winemaker who has worked the same slopes for more than sixty years, on a vineyard his family has tended for nearly a century. This is its last year in the family. The vineyard is being sold, and we are filming its final season, from the frost to the last pour.</p>
+      <p class="credits-light">In production, 2026–27 · Direction, cinematography and edit: Bodhi Bowman</p>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="inner">
+    <p class="label">About</p>
+    <h2>Bodhi Bowman, founder and director</h2>
+    <p>Bodhi grew up on his father's film sets in the United States, working camera, grip and edit on productions for the City of Austin, Tito's Vodka and Bright Lights Social Hour. He then spent years as a touring magician, learning to hold a room and shape what an audience feels.</p>
+    <p>Today he runs Sattva Productions from Čakovec, working with a small trusted crew on films and photography for wineries, hotels and makers across Croatia and the region.</p>
+    <p class="quote">"The methods change, the problem is always the same: how do you make someone feel something on purpose?"</p>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <p class="label">Start a project</p>
+  <a class="mail" href="mailto:bodhi@sattvaproductions.com">bodhi@sattvaproductions.com</a>
+  <div class="details">
+    +385 92 4956 268<br>
+    Čakovec, Croatia
+  </div>
+</section>
+
+<footer>© 2026 Sattva Productions</footer>
+
+<script>
+(function(){
+  var v=document.getElementById('heroVideo'), b=document.getElementById('soundBtn');
+  if(!v||!b) return;
+  b.addEventListener('click',function(){
+    if(v.muted){ v.muted=false; try{v.currentTime=0;}catch(e){} v.play(); b.textContent='Sound off'; b.setAttribute('aria-pressed','true'); }
+    else { v.muted=true; b.textContent='Sound on'; b.setAttribute('aria-pressed','false'); }
+  });
+})();
+</script>
+</body>
+</html>
