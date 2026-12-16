@@ -3,10 +3,47 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sattva Productions · Branded storytelling, Međimurje</title>
-<meta name="description" content="Branded storytelling for wineries, hotels and makers. A film studio in Međimurje, Croatia, led by director Bodhi Bowman.">
+<title>Sattva Productions · Branded film production in Međimurje, Croatia</title>
+<meta name="description" content="Sattva Productions is a film production company in Međimurje, Croatia, led by director Bodhi Bowman. Branded storytelling films and content for hotels, wineries, restaurants and brands.">
+<link rel="canonical" href="https://sattvaproductions.com/">
+<meta name="theme-color" content="#141210">
+
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/site.webmanifest">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sattva Productions">
+<meta property="og:title" content="Sattva Productions · Branded film production in Međimurje, Croatia">
+<meta property="og:description" content="Branded storytelling films and content for hotels, wineries, restaurants and brands. Led by director Bodhi Bowman.">
+<meta property="og:url" content="https://sattvaproductions.com/">
+<meta property="og:image" content="https://sattvaproductions.com/media/kristos-poster.jpg">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="1080">
+<meta property="og:locale" content="en_GB">
+<meta property="og:locale:alternate" content="hr_HR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://sattvaproductions.com/media/kristos-poster.jpg">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": ["Organization", "LocalBusiness"],
+  "name": "Sattva Productions",
+  "alternateName": "SATTVA PRODUCTIONS, vl. Bodhisattva Elijah Bowman",
+  "url": "https://sattvaproductions.com/",
+  "logo": "https://sattvaproductions.com/favicon.svg",
+  "image": "https://sattvaproductions.com/media/kristos-poster.jpg",
+  "description": "Film production company in Međimurje, Croatia, making branded storytelling films and content for hotels, wineries, restaurants and brands.",
+  "email": "bodhi@sattvaproductions.com",
+  "founder": { "@type": "Person", "name": "Bodhi Bowman", "jobTitle": "Director and producer" },
+  "address": { "@type": "PostalAddress", "addressLocality": "Čakovec", "addressRegion": "Međimurje", "addressCountry": "HR" },
+  "areaServed": ["Croatia", "Slovenia", "Austria", "Hungary", "Italy"],
+  "knowsAbout": ["Branded storytelling", "Brand films", "Hospitality video", "Wine tourism video", "Commercial production"],
+  "sameAs": ["https://www.instagram.com/sattvaprod"]
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#141210;--paper:#F4F1EC;--muted:#8f877c;--line:#2a2622}
 *{box-sizing:border-box}
@@ -58,16 +95,39 @@ h2{font-family:'Bodoni Moda',serif;font-weight:400;font-size:clamp(32px,5vw,56px
 .production .brief .label{margin-bottom:14px}
 .production .brief p{margin:0 0 14px}
 .credits-light{font-size:13px;color:#6b6359!important}
+.services{border-top:1px solid var(--line)}
+.services .inner{max-width:1240px;margin:0 auto}
+.services h2{max-width:760px}
+.offers{display:grid;gap:40px;margin-top:56px}
+@media(min-width:860px){.offers{grid-template-columns:repeat(3,1fr);gap:48px}}
+.offer h3{font-family:'Bodoni Moda',serif;font-weight:400;font-size:clamp(24px,2.4vw,30px);line-height:1.2;margin:0 0 14px;padding-top:20px;border-top:1px solid var(--line)}
+.offer p{margin:0;color:#d9d3ca}
+.steps{list-style:none;padding:0;margin:96px 0 0;display:grid;gap:36px;counter-reset:st}
+@media(min-width:860px){.steps{grid-template-columns:repeat(3,1fr);gap:48px}}
+.steps li{counter-increment:st}
+.steps li::before{content:counter(st);display:block;font-family:'Bodoni Moda',serif;font-size:56px;line-height:1;color:var(--muted);margin-bottom:12px}
+.steps h3{font-size:13px;letter-spacing:.2em;text-transform:uppercase;font-weight:500;margin:0 0 10px}
+.steps p{margin:0;color:#d9d3ca}
+.payback{background:var(--paper);color:var(--ink);text-align:center}
+.payback .inner{max-width:760px;margin:0 auto}
+.payback p{color:#3a352f;margin:0 auto 32px;max-width:560px}
+.btn{display:inline-block;font:500 12px/1 Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;padding:18px 28px;border:1px solid currentColor}
+.payback .btn{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.payback .btn:hover{background:transparent;color:var(--ink)}
+:focus-visible{outline:2px solid #C9A45C;outline-offset:3px}
 .about .inner{max-width:880px;margin:0 auto}
 .about p{color:#d9d3ca;margin:0 0 18px}
 .about .quote{font-family:'Bodoni Moda',serif;font-style:italic;font-size:clamp(22px,2.6vw,28px);color:var(--paper);line-height:1.4;margin:36px 0 0}
 .contact{border-top:1px solid var(--line);text-align:center}
-.contact a.mail{font-family:'Bodoni Moda',serif;font-size:clamp(26px,4vw,44px);text-decoration:none;border-bottom:1px solid var(--line)}
+.contact a.mail{font-family:'Bodoni Moda',serif;font-size:clamp(19px,5.2vw,44px);overflow-wrap:anywhere;text-decoration:none;border-bottom:1px solid var(--line)}
 .contact a.mail:hover{border-color:var(--paper)}
 .contact .details{margin-top:28px;font-size:14px;color:var(--muted);line-height:2}
+.contact .details a{text-decoration:none;border-bottom:1px solid var(--line)}
+.contact .details a:hover{color:var(--paper)}
+.contact .lead{color:#d9d3ca;max-width:520px;margin:0 auto 28px}
 footer{padding:40px 24px;text-align:center;font-size:12px;color:var(--muted);letter-spacing:.08em}
 footer a{color:var(--muted)}
-@media(max-width:600px){header.nav nav{gap:16px;font-size:11px}}
+@media(max-width:600px){header.nav nav{gap:14px;font-size:10.5px;letter-spacing:.14em}}
 @media (max-aspect-ratio: 1/1){.hero{height:auto;min-height:0;display:flex;flex-direction:column;padding-top:64px}.hero video{position:relative;inset:auto;width:100%;height:auto;aspect-ratio:16/9}.hero::after{display:none}.hero .copy{position:static;padding:36px 24px 12px}.hero .wordmark{font-size:clamp(48px,14vw,72px)}.sound{bottom:auto;top:calc(64px + 56.25vw - 52px);right:12px}}
 .stills img,.frames img{cursor:zoom-in}
 .lb{position:fixed;inset:0;z-index:50;background:#0b0a09;display:none;flex-direction:column;align-items:center;justify-content:center;padding:56px 16px 24px;opacity:0;transition:opacity .25s}
@@ -85,7 +145,7 @@ footer a{color:var(--muted)}
 
 <header class="nav">
   <a class="wordmark" href="#top" aria-label="Sattva Productions"><span class="s">SATTVA</span></a>
-  <nav><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+  <nav><a href="#work">Work</a><a href="#services">Services</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
 </header>
 
 <div class="hero" id="top">
@@ -130,6 +190,32 @@ footer a{color:var(--muted)}
   </div>
 </section>
 
+<section class="services" id="services">
+  <div class="inner">
+    <p class="label">What we make</p>
+    <h2>Films that give people a reason to book, visit and come back.</h2>
+    <div class="offers">
+      <div class="offer">
+        <h3>Brand films</h3>
+        <p>One film that tells guests who you are and why you are worth the trip, cut for everywhere it needs to live: your website, booking pages, social channels and the screen at reception.</p>
+      </div>
+      <div class="offer">
+        <h3>Seasonal content</h3>
+        <p>Short films and photographs planned around your year, from the spring menu to harvest and Advent, delivered every month so your channels never go quiet in the weeks that matter most.</p>
+      </div>
+      <div class="offer">
+        <h3>Production in northern Croatia</h3>
+        <p>For agencies and visiting productions: locations, crew and day-to-day production between Zagreb, Varaždin and the Slovenian border, run by people who know the region.</p>
+      </div>
+    </div>
+    <ol class="steps" aria-label="How a project works">
+      <li><h3>Story session</h3><p>We spend time with you and your place, find the story worth telling and who it is for, and you leave with a written treatment and a fixed quote.</p></li>
+      <li><h3>Production</h3><p>A small, trusted crew plans and films around your guests and your season, so the business keeps running while we work.</p></li>
+      <li><h3>Launch</h3><p>You get the film in every format you need and a plan for where it goes. If you want it pushed further, we can run the launch campaign too.</p></li>
+    </ol>
+  </div>
+</section>
+
 <section class="production">
   <div class="inner">
     <div>
@@ -165,12 +251,22 @@ footer a{color:var(--muted)}
   </div>
 </section>
 
+<section class="payback">
+  <div class="inner">
+    <p class="label">Is it worth it?</p>
+    <h2>How many guests pay for a film?</h2>
+    <p>Put in what one booking, table or visit is worth to you, and see how few extra guests it takes to cover the cost. Takes a minute, in English or Croatian.</p>
+    <a class="btn" href="/payback.html">Open the calculator</a>
+  </div>
+</section>
+
 <section class="contact" id="contact">
   <p class="label">Start a project</p>
+  <p class="lead">Tell us about your place and what is coming up this year. We reply within two working days.</p>
   <a class="mail" href="mailto:bodhi@sattvaproductions.com">bodhi@sattvaproductions.com</a>
   <div class="details">
-    +385 92 4956 268<br>
-    Čakovec, Croatia
+    <a href="tel:+385924956268">+385 92 4956 268</a> · <a href="https://wa.me/385924956268">WhatsApp</a><br>
+    <a href="https://www.instagram.com/sattvaprod">Instagram</a> · Čakovec, Croatia
   </div>
 </section>
 

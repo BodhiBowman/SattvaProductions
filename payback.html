@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How many guests pay for a film? · Sattva Productions</title>
+<meta name="description" content="A free calculator for hotels, restaurants and wineries: see how many extra guests it takes for a film to pay for itself. In English and Croatian.">
+<link rel="canonical" href="https://sattvaproductions.com/payback.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:image" content="https://sattvaproductions.com/media/kristos-poster.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F4F1EC,#141210);--ink:light-dark(#141210,#F4F1EC);--soft:light-dark(#5E564C,#BDB5A8);--line:light-dark(#CFC8BD,#3A342E);--card:light-dark(#FBF9F5,#1E1B18);--brass:light-dark(#7A5C2B,#C9A45C)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,Arial,sans-serif;overflow-x:clip}
+h1,.big{font-family:'Bodoni Moda',Georgia,serif;font-weight:500;line-height:1.05;margin:0}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:#141210;color:#F4F1EC;padding:28px 20px 32px}
+.wrap{max-width:720px;margin:0 auto}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:28px}
+.brand{font-family:'Bodoni Moda',Georgia,serif;letter-spacing:.2em;font-size:15px}
+.lang{display:flex;border:1px solid #5E564C}
+.lang button{background:none;border:0;padding:10px 14px;min-height:44px;cursor:pointer;color:#BDB5A8}
+.lang button[aria-pressed=true]{background:#F4F1EC;color:#141210}
+header h1{font-size:clamp(32px,7vw,48px)}
+header p{color:#BDB5A8;margin:14px 0 0;max-width:34em}
+</style>
+<header><div class="wrap">
+<div class="top"><a class="brand" href="/" style="color:inherit;text-decoration:none">SATTVA</a>
+<div class="lang" role="group" aria-label="Language"><button id="hr" aria-pressed="true">HR</button><button id="en" aria-pressed="false">EN</button></div></div>
+<h1 data-t="title">Koliko gostiju plaća film?</h1>
+<p data-t="intro">Upišite cijenu paketa i koliko vrijedi jedan gost. Kalkulator pokazuje koliko dodatnih gostiju pokriva trošak.</p>
+</div></header>
+
+<style>
+main{padding:24px 20px 40px}
+.types{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:24px}
+.types button{min-height:48px;border:1px solid var(--line);background:var(--card);cursor:pointer;padding:8px 4px;font-size:15px}
+.types button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.fields{display:grid;gap:16px}
+label{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+.hint{font-weight:400;color:var(--soft);font-size:14px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+input[type=number],select{width:100%;min-height:48px;font-size:18px;padding:8px 12px;border:1px solid var(--line);background:var(--card)}
+.check{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:400}
+.check input{width:22px;height:22px;accent-color:#7A5C2B}
+#marginBox[hidden]{display:none}
+</style>
+<main class="wrap">
+<div class="types" role="group" aria-label="Business type" id="types"></div>
+<div class="fields">
+<div><label for="price"><span data-t="price">Cijena paketa (€)</span></label><input id="price" type="number" inputmode="decimal" min="0" step="100" value="5200"></div>
+<div class="row" id="valueRow"></div>
+<div><label for="months"><span data-t="over">Razdoblje povrata</span></label>
+<select id="months"><option value="6">6</option><option value="12" selected>12</option><option value="24">24</option></select></div>
+<label class="check"><input id="useMargin" type="checkbox"><span data-t="marginQ">Računaj samo zaradu, ne ukupan prihod</span></label>
+<div id="marginBox" hidden><label for="margin"><span data-t="margin">Koliko od toga ostaje vama (%)</span></label><input id="margin" type="number" inputmode="decimal" min="1" max="100" value="40"></div>
+</div>
+</main>
+
+<style>
+.result{background:#141210;color:#F4F1EC;padding:32px 20px 36px}
+.big{font-size:clamp(64px,18vw,112px);color:#F4F1EC}
+.unit{font-family:'Bodoni Moda',Georgia,serif;font-style:italic;color:#C9A45C;font-size:22px;margin-top:6px}
+.per{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:#3A342E;margin-top:28px}
+.per div{background:#141210;padding:14px 8px 0}
+.per b{display:block;font-family:'Bodoni Moda',Georgia,serif;font-size:30px;font-weight:500}
+.per span{color:#BDB5A8;font-size:14px}
+.say{margin:24px 0 0;font-size:18px}
+.note{color:#BDB5A8;font-size:13px;margin-top:20px}
+.cta{margin:28px 0 0;padding-top:24px;border-top:1px solid #3A342E;color:#F4F1EC}
+.cta a{color:#C9A45C}
+</style>
+<section class="result" aria-live="polite"><div class="wrap">
+<div class="big" id="total">22</div>
+<div class="unit" id="unit"></div>
+<div class="per">
+<div><b id="pm"></b><span data-t="perMonth">mjesečno</span></div>
+<div><b id="pw"></b><span data-t="perWeek">tjedno</span></div>
+<div><b id="every"></b><span data-t="days">dana razmaka</span></div>
+</div>
+<p class="say" id="say"></p>
+<p class="note" data-t="note">Primjer s okvirnim brojkama. Upišite svoje cijene i prosjeke.</p>
+<p class="cta"><span data-t="cta">Želite vidjeti kako bi to izgledalo za vas?</span> <a href="mailto:bodhi@sattvaproductions.com" data-t="ctaLink">Javite nam se</a></p>
+</div></section>
+
+<script>
+{
+const T={
+hr:{title:'Koliko gostiju plaća film?',intro:'Upišite cijenu paketa i koliko vrijedi jedan gost. Kalkulator pokazuje koliko dodatnih gostiju pokriva trošak.',price:'Cijena paketa (€)',over:'Razdoblje povrata (mjeseci)',marginQ:'Računaj samo zaradu, ne ukupan prihod',margin:'Koliko od toga ostaje vama (%)',perMonth:'mjesečno',perWeek:'tjedno',days:'dana razmaka',note:'Primjer s okvirnim brojkama. Upišite svoje cijene i prosjeke.',cta:'Želite vidjeti kako bi to izgledalo za vas?',ctaLink:'Javite nam se',
+types:{hotel:'Hotel',rest:'Restoran',wine:'Vinarija',other:'Ostalo'},
+fields:{hotel:[['a','Cijena noćenja (€)'],['b','Prosječno noćenja po boravku']],rest:[['a','Prosječni račun po gostu (€)'],['b','Gostiju po stolu']],wine:[['a','Prosječna potrošnja po posjetitelju (€)'],['b','Posjetitelja po grupi']],other:[['a','Vrijednost jednog kupca (€)'],['b','Kupnji po kupcu']]},
+unit:{hotel:'dodatnih rezervacija',rest:'dodatnih stolova',wine:'dodatnih grupa',other:'dodatnih kupaca'},
+say:(n,m,u)=>`To je oko ${n} ${u} mjesečno tijekom ${m} mjeseci da se paket isplati.`},
+en:{title:'How many guests pay for the film?',intro:'Enter the package price and what one guest is worth. The calculator shows how many extra guests cover the cost.',price:'Package price (€)',over:'Payback period (months)',marginQ:'Count profit only, not total revenue',margin:'How much of that you keep (%)',perMonth:'a month',perWeek:'a week',days:'days apart',note:'Example with rough figures. Enter your own prices and averages.',cta:'Want to see what this looks like for you?',ctaLink:'Get in touch',
+types:{hotel:'Hotel',rest:'Restaurant',wine:'Winery',other:'Other'},
+fields:{hotel:[['a','Nightly rate (€)'],['b','Average nights per stay']],rest:[['a','Average bill per guest (€)'],['b','Guests per table']],wine:[['a','Average spend per visitor (€)'],['b','Visitors per group']],other:[['a','Value of one customer (€)'],['b','Purchases per customer']]},
+unit:{hotel:'extra bookings',rest:'extra tables',wine:'extra groups',other:'extra customers'},
+say:(n,m,u)=>`That’s about ${n} ${u} a month over ${m} months for the package to pay for itself.`}};
+const D={hotel:[120,2],rest:[45,2],wine:[40,4],other:[100,1]};
+let lang=(new URLSearchParams(location.search).get('lang')||((navigator.language||'').toLowerCase().startsWith('hr')?'hr':'en'))==='hr'?'hr':'en',type='hotel',vals=JSON.parse(JSON.stringify(D));
+const $=id=>document.getElementById(id);
+function renderTypes(){
+ $('types').innerHTML=Object.keys(D).map(k=>`<button data-k="${k}" aria-pressed="${k===type}">${T[lang].types[k]}</button>`).join('');
+}
+function renderFields(){
+ $('valueRow').innerHTML=T[lang].fields[type].map(([id,l],i)=>`<div><label for="v${id}">${l}</label><input id="v${id}" type="number" inputmode="decimal" min="0" step="${i?1:5}" value="${vals[type][i]}"></div>`).join('');
+}
+function texts(){
+ document.documentElement.lang=lang;
+ document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=T[lang][e.dataset.t]});
+ $('hr').setAttribute('aria-pressed',lang==='hr');$('en').setAttribute('aria-pressed',lang==='en');
+}
+function fmt(n,d){return n.toLocaleString(lang==='hr'?'hr-HR':'en-GB',{maximumFractionDigits:d,minimumFractionDigits:0})}
+function calc(){
+ const price=+$('price').value||0,a=+($('va')?.value)||0,b=+($('vb')?.value)||0,months=+$('months').value;
+ vals[type]=[a,b];
+ const m=$('useMargin').checked?(+$('margin').value||0)/100:1;
+ const per=a*b*m;
+ const n=per>0?Math.ceil(price/per):0;
+ const pm=n/months,pw=n/(months*52/12);
+ $('total').textContent=per>0?fmt(n,0):'–';
+ $('unit').textContent=T[lang].unit[type];
+ $('pm').textContent=per>0?fmt(pm,1):'–';
+ $('pw').textContent=per>0?fmt(pw,1):'–';
+ $('every').textContent=per>0&&n>0?fmt(Math.round(months*30.4/n),0):'–';
+ $('say').textContent=per>0?T[lang].say(fmt(pm,1),months,T[lang].unit[type]):'';
+}
+function all(){texts();renderTypes();renderFields();calc()}
+$('types').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;type=b.dataset.k;renderTypes();renderFields();calc()});
+$('hr').addEventListener('click',()=>{lang='hr';all()});
+$('en').addEventListener('click',()=>{lang='en';all()});
+document.addEventListener('input',calc);
+$('useMargin').addEventListener('change',()=>{$('marginBox').hidden=!$('useMargin').checked;calc()});
+all();
+}
+</script>
+</body>
+</html>
