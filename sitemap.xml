@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://sattvaproductions.com/</loc><lastmod>2026-12-16</lastmod></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://sattvaproductions.com/</loc><lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sattvaproductions.com/"/>
+    <xhtml:link rel="alternate" hreflang="hr" href="https://sattvaproductions.com/hr/"/></url>
+  <url><loc>https://sattvaproductions.com/hr/</loc><lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sattvaproductions.com/"/>
+    <xhtml:link rel="alternate" hreflang="hr" href="https://sattvaproductions.com/hr/"/></url>
   <url><loc>https://sattvaproductions.com/payback.html</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://sattvaproductions.com/privacy.html</loc><lastmod>2026-12-16</lastmod></url>
 </urlset>
