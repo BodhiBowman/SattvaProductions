@@ -112,6 +112,77 @@
    "publisher": {
     "@id": "https://sattvaproductions.com/#org"
    }
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://sattvaproductions.com/hr/#faq",
+   "inLanguage": "hr",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Koliko košta film?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Ovisi o mjestu, priči i tome gdje film treba ići, pa ne radimo po cjeniku. Kratak uvodni razgovor dovoljan je da vam kažemo što ima smisla za vaš budžet, a razgovor o priči završava fiksnom ponudom prije nego što se išta snimi."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Što se događa na uvodnom razgovoru?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Razgovaramo o tome što vam slijedi, koga želite dosegnuti i što je dosad radilo, a vi čujete kako bismo mi tome pristupili. Ako film nije pravo rješenje, reći ćemo vam."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Gdje radite?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Sjedište nam je u Čakovcu, a radimo u Međimurju, Varaždinu, Zagorju i Zagrebu te u Sloveniji, Austriji i Mađarskoj. Za pravi projekt putujemo i dalje."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Radite li na engleskom?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Da. Radimo na hrvatskom i engleskom, na setu i u pisanom obliku."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Hoće li snimanje smetati gostima?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Svako snimanje planiramo prema vašem radnom vremenu i sezoni, tako da posao teče dok mi radimo."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Radite li i fotografije?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Da. Fotografije možemo snimiti istih dana kad i film i isporučiti ih u digitalnom obliku, tako da sve što objavljujete ima isti izgled."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Tko smije koristiti film?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Vi ga koristite na svim kanalima dogovorenima u ponudi. Mi zadržavamo pravo da ga pokažemo u vlastitom portfelju."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Radite li s agencijama i stranim produkcijama?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Da. Preuzimamo lokacije, ekipu i svakodnevnu produkciju u sjevernoj Hrvatskoj. Pogledajte produkcijske usluge."
+     }
+    }
+   ]
   }
  ]
 }
@@ -235,6 +306,24 @@ footer a{color:var(--muted)}
 .lb button:hover,.lb button:focus-visible{opacity:1}
 .lb .x{top:8px;right:10px}.lb .prev{left:4px;top:50%;transform:translateY(-50%)}.lb .next{right:4px;top:50%;transform:translateY(-50%)}
 @media(max-width:600px){.lb .prev,.lb .next{top:auto;bottom:10px;transform:none}}
+
+.more{display:inline-block;margin-top:16px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid var(--muted);padding-bottom:3px}
+.more:hover{border-color:currentColor}
+@media(min-width:1000px){.steps.four{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:860px) and (max-width:999px){.steps.four{grid-template-columns:repeat(2,1fr)}}
+footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;margin-bottom:14px}
+footer nav a{text-decoration:none}
+footer nav a:hover{color:var(--paper)}
+.faq{border-top:1px solid var(--line)}
+.faq .inner{max-width:880px;margin:0 auto}
+.faq details{border-bottom:1px solid var(--line)}
+.faq details:first-of-type{border-top:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:24px;align-items:baseline;padding:22px 0;font-family:'Bodoni Moda',serif;font-size:clamp(19px,2.1vw,23px);line-height:1.3}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-family:Inter,sans-serif;font-weight:300;font-size:22px;color:var(--muted);flex:none}
+.faq details[open] summary::after{content:"\2212"}
+.faq details p{margin:0 0 24px;color:#d9d3ca;max-width:700px}
+.faq details a{color:var(--paper)}
 </style>
 </head>
 <body>
@@ -270,7 +359,7 @@ footer a{color:var(--muted)}
     <div class="meta">
       <div>
         <h2>Kristoš · Vrući Božić</h2>
-        <p data-i18n="work.kristos">Kristoš je mali obiteljski OPG iz Nedelišća koji sam uzgaja čili papričice, od jalapeña do Carolina Reapera, i od njih radi umake, turšiju i ručno složene poklon-pakete. Za njihovu božićnu sezonu snimili smo spot od 15 sekundi i tri smjera fotografije: čistu bijelu za web i tisak, odvažne boje za društvene mreže te tamni, zadimljeni blagdanski izgled s tvrdim svjetlom i pravom maglom.</p>
+        <p data-i18n="work.kristos">Kristoš je mali obiteljski OPG iz Nedelišća koji sam uzgaja čili papričice, od jalapeña do Carolina Reapera, i od njih radi umake, turšiju i ručno složene poklon-pakete. Za njihovu božićnu sezonu snimili smo spot od 15 sekundi i tri smjera fotografije: čistu bijelu za web i tisak, odvažne boje za društvene mreže te tamni, zadimljeni blagdanski izgled s tvrdim svjetlom i pravom maglom.</p><a class="more" href="/hr/radovi/kristos/">Pročitajte studiju slučaja</a>
       </div>
       <div class="credits" data-i18n-html="work.credits">Klijent: OPG Preložnjak Christian (Kristoš)<br>Spot, fotografija proizvoda<br>Režija, kamera, montaža i kolor: Bodhi Bowman<br>Prosinac 2026.</div>
     </div>
@@ -288,7 +377,7 @@ footer a{color:var(--muted)}
     <div class="offers">
       <div class="offer">
         <h3 data-i18n="svc.o1h">Brend filmovi</h3>
-        <p data-i18n="svc.o1p">Jedan film koji gostima govori tko ste i zašto vrijedite puta, izrezan za svako mjesto na kojem treba živjeti: web, stranice za rezervacije, društvene mreže i ekran na recepciji.</p>
+        <p data-i18n="svc.o1p">Jedan film koji gostima govori tko ste i zašto vrijedite puta, izrezan za svako mjesto na kojem treba živjeti: web, stranice za rezervacije, društvene mreže i ekran na recepciji.</p><a class="more" href="/hr/ugostiteljstvo/">Više o brend filmovima</a>
       </div>
       <div class="offer">
         <h3 data-i18n="svc.o2h">Sezonski sadržaj</h3>
@@ -296,10 +385,10 @@ footer a{color:var(--muted)}
       </div>
       <div class="offer">
         <h3 data-i18n="svc.o3h">Produkcija u sjevernoj Hrvatskoj</h3>
-        <p data-i18n="svc.o3p">Za agencije i produkcije koje dolaze snimati: lokacije, ekipa i svakodnevna produkcija između Zagreba, Varaždina i slovenske granice, s ljudima koji poznaju kraj.</p>
+        <p data-i18n="svc.o3p">Za agencije i produkcije koje dolaze snimati: lokacije, ekipa i svakodnevna produkcija između Zagreba, Varaždina i slovenske granice, s ljudima koji poznaju kraj.</p><a class="more" href="/hr/produkcijske-usluge/">Više o produkcijskim uslugama</a>
       </div>
     </div>
-    <ol class="steps" aria-label="Kako teče projekt">
+    <ol class="steps four" aria-label="Kako teče projekt"><li><h3>Uvodni razgovor</h3><p>Kratak razgovor o tome što vam slijedi, koga želite dosegnuti i što je dosad radilo, a što nije. Ako film nije pravo rješenje, reći ćemo vam.</p></li>
       <li><h3 data-i18n="st.1h">Razgovor o priči</h3><p data-i18n="st.1p">Provedemo vrijeme s vama i vašim mjestom, pronađemo priču koju vrijedi ispričati i kome je namijenjena, a vi dobivate pisani tretman i fiksnu ponudu.</p></li>
       <li><h3 data-i18n="st.2h">Produkcija</h3><p data-i18n="st.2p">Mala, provjerena ekipa planira i snima u skladu s vašim gostima i sezonom, tako da posao teče dok mi radimo.</p></li>
       <li><h3 data-i18n="st.3h">Objava</h3><p data-i18n="st.3p">Dobivate film u svim formatima koji vam trebaju i plan gdje ga objaviti. Ako želite da dođe dalje, možemo voditi i oglasnu kampanju.</p></li>
@@ -307,7 +396,7 @@ footer a{color:var(--muted)}
   </div>
 </section>
 
-<section class="production">
+<section class="production" id="vineyard">
   <div class="inner">
     <div>
       <p class="label" data-i18n="vy.label">U produkciji</p>
@@ -351,6 +440,21 @@ footer a{color:var(--muted)}
   </div>
 </section>
 
+<section class="faq" id="faq">
+  <div class="inner">
+  <p class="label">Pitanja</p>
+  <h2>Prije nego što nam se javite</h2>
+  <details><summary>Koliko košta film?</summary><p>Ovisi o mjestu, priči i tome gdje film treba ići, pa ne radimo po cjeniku. Kratak uvodni razgovor dovoljan je da vam kažemo što ima smisla za vaš budžet, a razgovor o priči završava fiksnom ponudom prije nego što se išta snimi.</p></details>
+  <details><summary>Što se događa na uvodnom razgovoru?</summary><p>Razgovaramo o tome što vam slijedi, koga želite dosegnuti i što je dosad radilo, a vi čujete kako bismo mi tome pristupili. Ako film nije pravo rješenje, reći ćemo vam.</p></details>
+  <details><summary>Gdje radite?</summary><p>Sjedište nam je u Čakovcu, a radimo u Međimurju, Varaždinu, Zagorju i Zagrebu te u Sloveniji, Austriji i Mađarskoj. Za pravi projekt putujemo i dalje.</p></details>
+  <details><summary>Radite li na engleskom?</summary><p>Da. Radimo na hrvatskom i engleskom, na setu i u pisanom obliku.</p></details>
+  <details><summary>Hoće li snimanje smetati gostima?</summary><p>Svako snimanje planiramo prema vašem radnom vremenu i sezoni, tako da posao teče dok mi radimo.</p></details>
+  <details><summary>Radite li i fotografije?</summary><p>Da. Fotografije možemo snimiti istih dana kad i film i isporučiti ih u digitalnom obliku, tako da sve što objavljujete ima isti izgled.</p></details>
+  <details><summary>Tko smije koristiti film?</summary><p>Vi ga koristite na svim kanalima dogovorenima u ponudi. Mi zadržavamo pravo da ga pokažemo u vlastitom portfelju.</p></details>
+  <details><summary>Radite li s agencijama i stranim produkcijama?</summary><p>Da. Preuzimamo lokacije, ekipu i svakodnevnu produkciju u sjevernoj Hrvatskoj. Pogledajte <a href="/hr/produkcijske-usluge/">produkcijske usluge</a>.</p></details>
+  </div>
+</section>
+
 <section class="contact" id="contact">
   <div class="inner">
   <p class="label" data-i18n="ct.label">Započnimo projekt</p>
@@ -386,7 +490,7 @@ footer a{color:var(--muted)}
   </div>
 </section>
 
-<footer>© 2026 Sattva Productions · <a href="/privacy.html" data-i18n="ft.privacy">Privatnost</a></footer>
+<footer><nav aria-label="Site"><a href="/hr/ugostiteljstvo/">Brend filmovi</a><a href="/hr/produkcijske-usluge/">Produkcijske usluge</a><a href="/hr/radovi/kristos/">Studija slučaja: Kristoš</a><a href="/payback.html?lang=hr">Kalkulator isplativosti</a><a href="/privacy.html">Privatnost</a></nav>© 2026 Sattva Productions</footer>
 
 <script>
 (function(){
