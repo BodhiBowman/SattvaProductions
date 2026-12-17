@@ -53,6 +53,9 @@ input[type=number],select{width:100%;min-height:48px;font-size:18px;padding:8px 
 .check{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:400}
 .check input{width:22px;height:22px;accent-color:#7A5C2B}
 #marginBox[hidden]{display:none}
+.picks{display:flex;gap:8px;margin-top:8px}
+.picks button{flex:1;min-height:40px;font-size:15px;border:1px solid var(--line);background:var(--card);cursor:pointer}
+.picks button.on{background:#141210;color:#F4F1EC;border-color:#141210}
 </style>
 <main class="wrap">
 <div class="types" role="group" aria-label="Business type" id="types"></div>
@@ -60,7 +63,8 @@ input[type=number],select{width:100%;min-height:48px;font-size:18px;padding:8px 
 <div><label for="price"><span data-t="price">Cijena paketa (€)</span></label><input id="price" type="number" inputmode="decimal" min="0" step="100" value="5200"></div>
 <div class="row" id="valueRow"></div>
 <div><label for="months"><span data-t="over">Razdoblje povrata</span></label>
-<select id="months"><option value="6">6</option><option value="12" selected>12</option><option value="24">24</option></select></div>
+<input id="months" type="number" inputmode="numeric" min="1" max="120" step="1" value="12">
+<div class="picks" role="group" aria-label="Quick picks"><button type="button" data-m="6">6</button><button type="button" data-m="12" class="on">12</button><button type="button" data-m="24">24</button><button type="button" data-m="36">36</button></div></div>
 <label class="check"><input id="useMargin" type="checkbox"><span data-t="marginQ">Računaj samo zaradu, ne ukupan prihod</span></label>
 <div id="marginBox" hidden><label for="margin"><span data-t="margin">Koliko od toga ostaje vama (%)</span></label><input id="margin" type="number" inputmode="decimal" min="1" max="100" value="40"></div>
 </div>
@@ -121,7 +125,7 @@ function texts(){
 }
 function fmt(n,d){return n.toLocaleString(lang==='hr'?'hr-HR':'en-GB',{maximumFractionDigits:d,minimumFractionDigits:0})}
 function calc(){
- const price=+$('price').value||0,a=+($('va')?.value)||0,b=+($('vb')?.value)||0,months=+$('months').value;
+ const price=+$('price').value||0,a=+($('va')?.value)||0,b=+($('vb')?.value)||0,months=Math.min(120,Math.max(1,Math.round(+$('months').value)||12));document.querySelectorAll('.picks button').forEach(x=>x.classList.toggle('on',+x.dataset.m===months));
  vals[type]=[a,b];
  const m=$('useMargin').checked?(+$('margin').value||0)/100:1;
  const per=a*b*m;
@@ -139,6 +143,7 @@ $('types').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
 $('hr').addEventListener('click',()=>{lang='hr';all()});
 $('en').addEventListener('click',()=>{lang='en';all()});
 document.addEventListener('input',calc);
+document.querySelector('.picks').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('months').value=b.dataset.m;calc()});
 $('useMargin').addEventListener('change',()=>{$('marginBox').hidden=!$('useMargin').checked;calc()});
 all();
 }
