@@ -593,5 +593,6 @@ f.addEventListener('submit',function(e){
 });
 })();
 </script>
+<script>/* keep #section links landing on their section while images above it load */(function(){var h=location.hash;if(!h||h.length<2)return;var t;try{t=document.querySelector(decodeURIComponent(h))}catch(e){return}if(!t)return;var stop=false,end=Date.now()+5000;['wheel','touchstart','keydown','mousedown'].forEach(function(e){addEventListener(e,function(){stop=true},{passive:true,once:true})});function go(){if(stop||Date.now()>end)return;var m=parseFloat(getComputedStyle(t).scrollMarginTop)||0,r=t.getBoundingClientRect().top-m;if(Math.abs(r)>4)window.scrollTo({top:scrollY+r,behavior:'instant'});requestAnimationFrame(go)}if(document.readyState==='loading')addEventListener('DOMContentLoaded',go);else go()})();</script>
 </body>
 </html>
