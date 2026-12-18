@@ -37,7 +37,7 @@ header p{color:#BDB5A8;margin:14px 0 0;max-width:34em}
 <div class="top"><a class="brand" href="/" style="color:inherit;text-decoration:none">SATTVA</a>
 <div class="lang" role="group" aria-label="Language"><button id="hr" aria-pressed="true">HR</button><button id="en" aria-pressed="false">EN</button></div></div>
 <h1 data-t="title">Koliko gostiju plaća film?</h1>
-<p data-t="intro">Upišite cijenu paketa i koliko vrijedi jedan gost. Kalkulator pokazuje koliko dodatnih gostiju pokriva trošak.</p>
+<p data-t="intro">Upišite iznos ulaganja i koliko vrijedi jedan gost. Kalkulator pokazuje koliko je malo dodatnih gostiju potrebno da se ulaganje vrati.</p>
 </div></header>
 
 <style>
@@ -60,7 +60,7 @@ input[type=number],select{width:100%;min-height:48px;font-size:18px;padding:8px 
 <main class="wrap">
 <div class="types" role="group" aria-label="Business type" id="types"></div>
 <div class="fields">
-<div><label for="price"><span data-t="price">Cijena paketa (€)</span></label><input id="price" type="number" inputmode="decimal" min="0" step="100" value="5200"></div>
+<div><label for="price"><span data-t="price">Vaše ulaganje (€)</span></label><input id="price" type="number" inputmode="decimal" min="0" step="100" value="5200"></div>
 <div class="row" id="valueRow"></div>
 <div><label for="months"><span data-t="over">Razdoblje povrata</span></label>
 <input id="months" type="number" inputmode="numeric" min="1" max="120" step="1" value="12">
@@ -99,16 +99,16 @@ input[type=number],select{width:100%;min-height:48px;font-size:18px;padding:8px 
 <script>
 {
 const T={
-hr:{title:'Koliko gostiju plaća film?',intro:'Upišite cijenu paketa i koliko vrijedi jedan gost. Kalkulator pokazuje koliko dodatnih gostiju pokriva trošak.',price:'Cijena paketa (€)',over:'Razdoblje povrata (mjeseci)',marginQ:'Računaj samo zaradu, ne ukupan prihod',margin:'Koliko od toga ostaje vama (%)',perMonth:'mjesečno',perWeek:'tjedno',days:'dana razmaka',note:'Primjer s okvirnim brojkama. Upišite svoje cijene i prosjeke.',cta:'Želite vidjeti kako bi to izgledalo za vas?',ctaLink:'Javite nam se',
+hr:{title:'Koliko gostiju plaća film?',intro:'Upišite iznos ulaganja i koliko vrijedi jedan gost. Kalkulator pokazuje koliko je malo dodatnih gostiju potrebno da se ulaganje vrati.',price:'Vaše ulaganje (€)',over:'Razdoblje povrata (mjeseci)',marginQ:'Računaj samo zaradu, ne ukupan prihod',margin:'Koliko od toga ostaje vama (%)',perMonth:'mjesečno',perWeek:'tjedno',days:'dana razmaka',note:'Primjer s okvirnim brojkama. Upišite svoje cijene i prosjeke.',cta:'Želite vidjeti kako bi to izgledalo za vas?',ctaLink:'Javite nam se',
 types:{hotel:'Hotel',rest:'Restoran',wine:'Vinarija',other:'Ostalo'},
 fields:{hotel:[['a','Cijena noćenja (€)'],['b','Prosječno noćenja po boravku']],rest:[['a','Prosječni račun po gostu (€)'],['b','Gostiju po stolu']],wine:[['a','Prosječna potrošnja po posjetitelju (€)'],['b','Posjetitelja po grupi']],other:[['a','Vrijednost jednog kupca (€)'],['b','Kupnji po kupcu']]},
 unit:{hotel:'dodatnih rezervacija',rest:'dodatnih stolova',wine:'dodatnih grupa',other:'dodatnih kupaca'},
-say:(n,m,u)=>`To je oko ${n} ${u} mjesečno tijekom ${m} mjeseci da se paket isplati.`},
-en:{title:'How many guests pay for the film?',intro:'Enter the package price and what one guest is worth. The calculator shows how many extra guests cover the cost.',price:'Package price (€)',over:'Payback period (months)',marginQ:'Count profit only, not total revenue',margin:'How much of that you keep (%)',perMonth:'a month',perWeek:'a week',days:'days apart',note:'Example with rough figures. Enter your own prices and averages.',cta:'Want to see what this looks like for you?',ctaLink:'Get in touch',
+say:(n,m,u)=>`To je oko ${n} ${u} mjesečno tijekom ${m} mjeseci da se film isplati.`},
+en:{title:'How many guests pay for the film?',intro:'Enter your investment and what one guest is worth. The calculator shows how few extra guests it takes to earn it back.',price:'Your investment (€)',over:'Payback period (months)',marginQ:'Count profit only, not total revenue',margin:'How much of that you keep (%)',perMonth:'a month',perWeek:'a week',days:'days apart',note:'Example with rough figures. Enter your own prices and averages.',cta:'Want to see what this looks like for you?',ctaLink:'Get in touch',
 types:{hotel:'Hotel',rest:'Restaurant',wine:'Winery',other:'Other'},
 fields:{hotel:[['a','Nightly rate (€)'],['b','Average nights per stay']],rest:[['a','Average bill per guest (€)'],['b','Guests per table']],wine:[['a','Average spend per visitor (€)'],['b','Visitors per group']],other:[['a','Value of one customer (€)'],['b','Purchases per customer']]},
 unit:{hotel:'extra bookings',rest:'extra tables',wine:'extra groups',other:'extra customers'},
-say:(n,m,u)=>`That’s about ${n} ${u} a month over ${m} months for the package to pay for itself.`}};
+say:(n,m,u)=>`That’s about ${n} ${u} a month over ${m} months for the film to pay for itself.`}};
 const D={hotel:[120,2],rest:[45,2],wine:[40,4],other:[100,1]};
 let lang=(new URLSearchParams(location.search).get('lang')||((navigator.language||'').toLowerCase().startsWith('hr')?'hr':'en'))==='hr'?'hr':'en',type='hotel',vals=JSON.parse(JSON.stringify(D));
 const $=id=>document.getElementById(id);
